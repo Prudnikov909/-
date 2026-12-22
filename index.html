@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b5f49">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Личный ежедневник: журнал сделок на Форекс, питание, здоровье и чтение.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Дневник">
+  <title>Дневник — личный ежедневник</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="rail" aria-label="Разделы">
+      <a class="brand" href="#/today" aria-label="Дневник — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#1b5f49"/><rect x="11" y="9" width="18" height="23" rx="5" fill="#f9fcf8"/><path d="M15 17h10M15 21h8M15 25h5" stroke="#1f7a5c" stroke-width="2.4" stroke-linecap="round"/><circle cx="28" cy="11" r="6.5" fill="#eea84e"/><path d="M25.5 11l1.8 1.8 3.2-3.4" fill="none" stroke="#fffcf7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">Дневник</span>
+      </a>
+      <nav class="rail-nav" id="railNav"></nav>
+      <div class="rail-foot" id="railFoot"></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <p class="topbar-date" id="todayLabel"></p>
+          <h1 id="pageTitle">Сегодня</h1>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="btnInstall" hidden title="Установить приложение" aria-label="Установить приложение">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="btnBell" title="Напоминания" aria-label="Напоминания">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h12l-1.5-2.2V10a4.5 4.5 0 00-9 0v4.8L6 17zM10 20a2 2 0 004 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="badge-dot" id="bellDot" hidden></span>
+          </button>
+        </div>
+      </header>
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <nav class="tabbar" id="tabbar" aria-label="Разделы"></nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-root" id="modalRoot"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
