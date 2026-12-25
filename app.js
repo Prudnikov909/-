@@ -8,8 +8,12 @@
     trades: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-5 4 4 7-8M20 9h-4.5M20 9v4.5M4 21h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     health: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     reading: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5.2 8 4.8 4.5 5v13c3.5-.2 5.8.2 7.5 1.5 1.7-1.3 4-1.7 7.5-1.5V5c-3.5-.2-5.8.2-7.5 1.5zM12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    tasks: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 12.2l2.6 2.6L16 9.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    notes: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h8.5L19 8.5V19a1 1 0 01-1 1H6a1 1 0 01-1-1V5a1 1 0 011-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M14.5 4v4.5H19M8.5 12.5h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     settings: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM19.4 13.5l1.7 1.3-1.8 3.1-2.1-.8a7.4 7.4 0 01-1.9 1.1l-.3 2.2h-3.6l-.3-2.2a7.4 7.4 0 01-1.9-1.1l-2.1.8-1.8-3.1 1.7-1.3a7.6 7.6 0 010-2.3L2.6 9.9l1.8-3.1 2.1.8a7.4 7.4 0 011.9-1.1l.3-2.2h3.6l.3 2.2a7.4 7.4 0 011.9 1.1l2.1-.8 1.8 3.1-1.7 1.3a7.6 7.6 0 010 2.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    palette: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 100 17c1.3 0 2.2-.9 2.2-2 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h1.9c1.6 0 2.9-1.3 2.9-2.9C19.9 6.5 16.4 3.5 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8" cy="11" r="1.3" fill="currentColor"/><circle cx="11" cy="7.6" r="1.3" fill="currentColor"/><circle cx="15.2" cy="8.4" r="1.3" fill="currentColor"/></svg>',
     trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     edit: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2 2 0 000-2.8l-1.2-1.2a2 2 0 00-2.8 0L4 16v4zM13.5 7.5l3 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     drop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s6 6.3 6 10.4a6 6 0 11-12 0c0-4.1 6-10.4 6-10.4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>',
@@ -32,6 +36,8 @@
   const META_KEY = 'dnevnik.sync.meta.v1';
   const ROUTES = [
     { id: 'today', label: 'Сегодня', icon: 'today' },
+    { id: 'tasks', label: 'Задачи', icon: 'tasks' },
+    { id: 'notes', label: 'Заметки', icon: 'notes' },
     { id: 'trades', label: 'Сделки', icon: 'trades' },
     { id: 'health', label: 'Здоровье', icon: 'health' },
     { id: 'reading', label: 'Чтение', icon: 'reading' },
@@ -39,6 +45,8 @@
   ];
   const PAGES = {
     today: { title: 'Сегодня', icon: 'today' },
+    tasks: { title: 'Задачи', icon: 'tasks' },
+    notes: { title: 'Заметки', icon: 'notes' },
     trades: { title: 'Журнал сделок', icon: 'trades' },
     health: { title: 'Питание и здоровье', icon: 'health' },
     reading: { title: 'Чтение', icon: 'reading' },
@@ -47,6 +55,19 @@
   const SESSION_LABELS = { asia: 'Азия', london: 'Лондон', ny: 'Нью-Йорк' };
   const WEEKDAYS = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
   const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const MONTHS_FULL = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+  const COLOR_OPTIONS = [
+    { id: 'red', name: 'Красный' },
+    { id: 'orange', name: 'Оранжевый' },
+    { id: 'yellow', name: 'Жёлтый' },
+    { id: 'green', name: 'Зелёный' },
+    { id: 'blue', name: 'Синий' },
+    { id: 'violet', name: 'Фиолетовый' },
+    { id: 'pink', name: 'Розовый' },
+    { id: 'gray', name: 'Серый' },
+  ];
+  const COLOR_IDS = COLOR_OPTIONS.map((c) => c.id);
   const EMPTY_MACROS = { kcal: 0, protein: 0, fat: 0, carbs: 0 };
 
   /* ===================== Утилиты ===================== */
@@ -85,6 +106,37 @@
     }), { ...EMPTY_MACROS });
   }
   function pct(cur, goal) { return goal > 0 ? clamp((cur / goal) * 100, 0, 100) : 0; }
+  const cleanColor = (c) => (COLOR_IDS.includes(c) ? c : '');
+  const colorName = (c) => { const x = COLOR_OPTIONS.find((o) => o.id === c); return x ? x.name : 'Без цвета'; };
+  function dateHeading(s) { const d = parseDate(s); return `${d.getDate()} ${MONTHS_GEN[d.getMonth()]} ${d.getFullYear()}, ${WEEKDAYS[d.getDay()]}`; }
+  function cleanColorMap(obj) {
+    const out = {};
+    if (!obj || typeof obj !== 'object') return out;
+    Object.keys(obj).forEach((k) => { const c = cleanColor(obj[k]); if (/^\d{4}-\d{2}-\d{2}$/.test(k) && c) out[k] = c; });
+    return out;
+  }
+  const isDateStr = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  const isItemId = (s) => typeof s === 'string' && /^[A-Za-z0-9_-]{1,60}$/.test(s);
+  function cleanTasks(list) {
+    const out = [];
+    if (!Array.isArray(list)) return out;
+    list.forEach((t) => {
+      if (!t || typeof t !== 'object' || !isDateStr(t.date)) return;
+      const id = isItemId(t.id) ? t.id : uid();
+      out.push({ id, title: String(t.title || '').slice(0, 300), date: t.date, done: !!t.done, color: cleanColor(t.color), created: Number(t.created) || 0 });
+    });
+    return out;
+  }
+  function cleanNotes(list) {
+    const out = [];
+    if (!Array.isArray(list)) return out;
+    list.forEach((n) => {
+      if (!n || typeof n !== 'object' || !isDateStr(n.date)) return;
+      const id = isItemId(n.id) ? n.id : uid();
+      out.push({ id, text: String(n.text || '').slice(0, 4000), date: n.date, color: cleanColor(n.color), created: Number(n.created) || 0 });
+    });
+    return out;
+  }
 
   /* ===================== Состояние ===================== */
   function defaultState() {
@@ -113,6 +165,9 @@
       weights: [],
       books: [],
       readingLog: {},
+      tasks: [],
+      notes: [],
+      dayColors: { tasks: {}, notes: {} },
     };
   }
   /* ===================== Данные и синхронизация: записи =====================
@@ -158,6 +213,12 @@
       weights: Array.isArray(parsed.weights) ? parsed.weights : [],
       books: Array.isArray(parsed.books) ? parsed.books : [],
       readingLog: parsed.readingLog && typeof parsed.readingLog === 'object' ? parsed.readingLog : {},
+      tasks: cleanTasks(parsed.tasks),
+      notes: cleanNotes(parsed.notes),
+      dayColors: {
+        tasks: cleanColorMap(parsed.dayColors && parsed.dayColors.tasks),
+        notes: cleanColorMap(parsed.dayColors && parsed.dayColors.notes),
+      },
     };
   }
 
@@ -206,7 +267,7 @@
     }
   }
   function isValidRid(rid) {
-    return typeof rid === 'string' && (rid === 'settings' || rid === 'reminders' || /^(trade|product|meal|water|weight|book|readlog):[^\u0000-\u001f]{1,140}$/.test(rid));
+    return typeof rid === 'string' && (rid === 'settings' || rid === 'reminders' || /^(trade|product|meal|water|weight|book|readlog|task|note|daycolor):[^\u0000-\u001f]{1,140}$/.test(rid));
   }
   function sanitizeRecord(rid, r) {
     if (!isValidRid(rid) || !r || typeof r !== 'object') return null;
@@ -269,6 +330,19 @@
       else if (rid.startsWith('weight:')) s.weights.push({ date: rid.slice(7), kg: d.kg });
       else if (rid.startsWith('book:')) s.books.push({ id: rid.slice(5), title: d.title || '', author: d.author || '', pages: Number(d.pages) || 0, read: Number(d.read) || 0 });
       else if (rid.startsWith('readlog:')) s.readingLog[rid.slice(8)] = Number(d.pages) || 0;
+      else if (rid.startsWith('task:')) {
+        if (isDateStr(d.date)) s.tasks.push({ id: d.id || rid.slice(5), title: String(d.title || '').slice(0, 300), date: d.date, done: !!d.done, color: cleanColor(d.color), created: Number(d.created) || 0 });
+      }
+      else if (rid.startsWith('note:')) {
+        if (isDateStr(d.date)) s.notes.push({ id: d.id || rid.slice(5), text: String(d.text || '').slice(0, 4000), date: d.date, color: cleanColor(d.color), created: Number(d.created) || 0 });
+      }
+      else if (rid.startsWith('daycolor:')) {
+        const rest = rid.slice(9); const i = rest.indexOf(':');
+        if (i > 0) {
+          const tab = rest.slice(0, i), date = rest.slice(i + 1), c = cleanColor(d.color);
+          if ((tab === 'tasks' || tab === 'notes') && isDateStr(date) && c) s.dayColors[tab][date] = c;
+        }
+      }
     });
     s.weights.sort((a, b) => a.date.localeCompare(b.date));
     return s;
@@ -286,6 +360,12 @@
     (s.weights || []).forEach((w) => { if (w && w.date) map['weight:' + w.date] = { kg: w.kg }; });
     (s.books || []).forEach((b) => { if (b && b.id) map['book:' + b.id] = { title: b.title || '', author: b.author || '', pages: Number(b.pages) || 0, read: Number(b.read) || 0 }; });
     Object.keys(s.readingLog || {}).forEach((date) => { map['readlog:' + date] = { pages: Number(s.readingLog[date]) || 0 }; });
+    (s.tasks || []).forEach((t) => { if (t && t.id && t.date) map['task:' + t.id] = { title: String(t.title || ''), date: t.date, done: !!t.done, color: cleanColor(t.color), created: Number(t.created) || 0 }; });
+    (s.notes || []).forEach((n) => { if (n && n.id && n.date) map['note:' + n.id] = { text: String(n.text || ''), date: n.date, color: cleanColor(n.color), created: Number(n.created) || 0 }; });
+    ['tasks', 'notes'].forEach((tab) => {
+      const dc = (s.dayColors && s.dayColors[tab]) || {};
+      Object.keys(dc).forEach((date) => { const c = cleanColor(dc[date]); if (c) map['daycolor:' + tab + ':' + date] = { color: c }; });
+    });
     return map;
   }
   function loadInitialState() {
@@ -493,7 +573,7 @@
 
   state = loadInitialState();
   state.ui = { ...state.ui, ...(syncMeta.prefs || {}) };
-  const ui = { route: 'today', tradeFilter: 'all', tradePeriod: 'all', day: todayStr(), installEvent: null, pendingImport: null, hubInfo: null, syncBusy: false };
+  const ui = { route: 'today', tradeFilter: 'all', tradePeriod: 'all', day: todayStr(), taskDay: todayStr(), taskMonth: todayStr().slice(0, 7), noteDay: todayStr(), noteMonth: todayStr().slice(0, 7), installEvent: null, pendingImport: null, hubInfo: null, syncBusy: false };
 
 
 
@@ -792,7 +872,7 @@
     const d = new Date();
     document.getElementById('todayLabel').textContent = `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}, ${WEEKDAYS[d.getDay()]}`;
     const view = document.getElementById('view');
-    const renderers = { today: renderToday, trades: renderTrades, health: renderHealth, reading: renderReading, settings: renderSettings };
+    const renderers = { today: renderToday, tasks: renderTasks, notes: renderNotes, trades: renderTrades, health: renderHealth, reading: renderReading, settings: renderSettings };
     view.innerHTML = `<div class="stack">${renderers[ui.route]()}</div>`;
     bindRoute(ui.route);
     updateChrome();
@@ -900,6 +980,220 @@
           : `<p class="small muted">Поставьте напоминание пить воду, читать или подводить итоги дня. Настройки откроются здесь же.</p>
           <div style="margin-top:12px"><button class="btn btn-sm" data-action="open-reminders">${ICONS.bell} Включить напоминание</button></div>`}
       </section>`;
+  }
+
+  /* ===================== Экраны: Задачи и Заметки ===================== */
+  function plannerItems(tab, date) {
+    const src = tab === 'tasks' ? state.tasks : state.notes;
+    return src.filter((x) => x && x.date === date).sort((a, b) => (Number(a.created) || 0) - (Number(b.created) || 0) || String(a.id).localeCompare(String(b.id)));
+  }
+  function dayColorOf(tab, date) {
+    const dc = (state.dayColors && state.dayColors[tab]) || {};
+    return cleanColor(dc[date]);
+  }
+  function plannerUiKey(tab) { return tab === 'tasks' ? 'task' : 'note'; }
+  function shiftPlannerMonth(tab, delta) {
+    const pk = plannerUiKey(tab);
+    const day = isDateStr(ui[pk + 'Day']) ? ui[pk + 'Day'] : todayStr();
+    const ym = /^\d{4}-\d{2}$/.test(ui[pk + 'Month'] || '') ? ui[pk + 'Month'] : day.slice(0, 7);
+    const [y, m] = ym.split('-').map(Number);
+    const target = new Date(y, m - 1 + delta, 1);
+    const dim = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+    const dnum = Math.min(Number(day.slice(8, 10)) || 1, dim);
+    const next = `${target.getFullYear()}-${pad(target.getMonth() + 1)}-${pad(dnum)}`;
+    ui[pk + 'Month'] = next.slice(0, 7);
+    ui[pk + 'Day'] = next;
+  }
+  function paletteHtml(current) {
+    return `<div class="palette" role="group" aria-label="Цвет строки">
+        <button type="button" class="swatch-none" data-palette-opt="" aria-pressed="${!current}">Без цвета</button>
+        ${COLOR_OPTIONS.map((c) => `<button type="button" class="swatch c-${c.id}" data-palette-opt="${c.id}" aria-pressed="${current === c.id}" aria-label="${esc(c.name)}" title="${esc(c.name)}"></button>`).join('')}
+      </div><input type="hidden" name="color" value="${esc(current)}">`;
+  }
+  function bindPalette(root) {
+    const hidden = root.querySelector('input[name="color"]');
+    const opts = Array.from(root.querySelectorAll('[data-palette-opt]'));
+    opts.forEach((btn) => btn.addEventListener('click', () => {
+      if (hidden) hidden.value = btn.dataset.paletteOpt || '';
+      opts.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    }));
+  }
+  function colorPickerModal(title, current, onPick) {
+    openModal({
+      title,
+      body: `<p class="small muted" style="margin-bottom:12px">Выберите цвет строки или оставьте её без цвета.</p>
+        <div class="palette palette-lg" role="group" aria-label="Цвет строки">
+          ${COLOR_OPTIONS.map((c) => `<button type="button" class="swatch c-${c.id}" data-pick="${c.id}" aria-pressed="${current === c.id}" aria-label="${esc(c.name)}" title="${esc(c.name)}"></button>`).join('')}
+          <button type="button" class="swatch-none" data-pick="" aria-pressed="${!current}" aria-label="Без цвета" title="Без цвета">Без цвета</button>
+        </div>`,
+      onMount(root, close) {
+        root.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+          const c = cleanColor(b.dataset.pick);
+          close();
+          onPick(c);
+        }));
+      },
+    });
+  }
+  function renderPlanner(tab) {
+    const isTasks = tab === 'tasks';
+    const today = todayStr();
+    const pk = plannerUiKey(tab);
+    const day = isDateStr(ui[pk + 'Day']) ? ui[pk + 'Day'] : today;
+    const ym = /^\d{4}-\d{2}$/.test(ui[pk + 'Month'] || '') ? ui[pk + 'Month'] : day.slice(0, 7);
+    const [y, m] = ym.split('-').map(Number);
+    const firstDow = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+    const daysInMonth = new Date(y, m, 0).getDate();
+    const counts = {};
+    (isTasks ? state.tasks : state.notes).forEach((x) => { if (x && x.date) counts[x.date] = (counts[x.date] || 0) + 1; });
+    const cells = [];
+    for (let i = 0; i < firstDow; i++) cells.push('<span class="cal-blank" aria-hidden="true"></span>');
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = `${ym}-${pad(d)}`;
+      const col = dayColorOf(tab, ds);
+      const cnt = counts[ds] || 0;
+      const cls = ['cal-day', col ? 'colored c-' + col : '', ds === today ? 'today' : '', ds === day ? 'selected' : ''].filter(Boolean).join(' ');
+      cells.push(`<button type="button" class="${cls}" data-action="cal-pick" data-tab="${tab}" data-date="${ds}" aria-label="${esc(dateHeading(ds))}${cnt ? `, записей: ${cnt}` : ''}"${ds === day ? ' aria-current="date"' : ''}><span class="cal-num">${d}</span>${cnt ? `<span class="cal-mark" title="Записей: ${cnt}">${cnt}</span>` : ''}</button>`);
+    }
+    const dow = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+    const items = plannerItems(tab, day);
+    const dayCol = dayColorOf(tab, day);
+    const dayIsToday = day === today;
+    const addLabel = isTasks ? 'Новая задача' : 'Новая заметка';
+    const listHtml = items.length
+      ? `<div class="list">${items.map(isTasks ? renderTaskRow : renderNoteRow).join('')}</div>`
+      : `<div class="empty"><strong>${isTasks ? 'На эту дату задач нет' : 'На эту дату заметок нет'}</strong>${isTasks ? 'Нажмите «Новая задача», чтобы добавить.' : 'Нажмите «Новая заметка», чтобы записать.'}</div>`;
+    const summary = isTasks && items.length
+      ? `<span class="small muted">Выполнено ${items.filter((t) => t.done).length} из ${items.length}</span>`
+      : '';
+    return `
+      <div class="planner">
+        <section class="card">
+          <div class="cal-head">
+            <button type="button" class="icon-btn" data-action="cal-move" data-tab="${tab}" data-n="-1" aria-label="Предыдущий месяц">${ICONS.chevL}</button>
+            <h2>${esc(MONTHS_FULL[m - 1])} ${y}</h2>
+            <button type="button" class="icon-btn" data-action="cal-move" data-tab="${tab}" data-n="1" aria-label="Следующий месяц">${ICONS.chevR}</button>
+          </div>
+          <div class="cal-grid" aria-label="Календарь">
+            ${dow.map((w) => `<div class="cal-dow">${w}</div>`).join('')}
+            ${cells.join('')}
+          </div>
+          <p class="hint" style="margin-top:10px">Нажмите на дату, чтобы открыть её записи. Цвет даты задаётся в карточке рядом.</p>
+        </section>
+
+        <section class="card planner-day">
+          <div class="day-head">
+            <div>
+              <h2>${esc(dateHeading(day))}</h2>
+              ${summary}
+            </div>
+            <div class="toolbar">
+              ${dayIsToday ? '' : `<button type="button" class="btn btn-sm btn-secondary" data-action="cal-today" data-tab="${tab}">Сегодня</button>`}
+              <button type="button" class="btn" data-action="${isTasks ? 'task-add' : 'note-add'}">${ICONS.plus} ${addLabel}</button>
+            </div>
+          </div>
+          <div class="day-colors">
+            <span class="small muted">Цвет даты</span>
+            <div class="palette" role="group" aria-label="Цвет даты">
+              ${COLOR_OPTIONS.map((c) => `<button type="button" class="swatch c-${c.id}" data-action="date-color" data-tab="${tab}" data-date="${day}" data-color="${c.id}" aria-pressed="${dayCol === c.id}" aria-label="${esc(c.name)}" title="${esc(c.name)}"></button>`).join('')}
+              <button type="button" class="swatch-none" data-action="date-color" data-tab="${tab}" data-date="${day}" data-color="" aria-pressed="${!dayCol}" aria-label="Без цвета" title="Без цвета">Без цвета</button>
+            </div>
+          </div>
+          ${listHtml}
+        </section>
+      </div>`;
+  }
+  function renderTasks() { return renderPlanner('tasks'); }
+  function renderNotes() { return renderPlanner('notes'); }
+  function renderTaskRow(t) {
+    const color = cleanColor(t.color);
+    const done = !!t.done;
+    return `
+      <div class="row item-row ${color ? 'colored c-' + color : ''}">
+        <button type="button" class="task-check ${done ? 'is-done' : ''}" data-action="task-toggle" data-id="${esc(t.id)}" aria-pressed="${done}" aria-label="${done ? 'Вернуть в работу' : 'Отметить выполненной'}" title="${done ? 'Выполнено' : 'Отметить выполненной'}">${done ? ICONS.check : ''}</button>
+        <div class="row-main"><div class="row-title ${done ? 'done' : ''}">${esc(t.title)}</div></div>
+        <div class="row-end">
+          <button type="button" class="btn-icon color-btn" data-action="task-color" data-id="${esc(t.id)}" aria-label="Цвет задачи" title="Цвет строки">${color ? `<span class="color-dot c-${color}"></span>` : ICONS.palette}</button>
+          <button type="button" class="btn-icon" data-action="task-edit" data-id="${esc(t.id)}" aria-label="Изменить задачу">${ICONS.edit}</button>
+          <button type="button" class="btn-icon danger" data-action="task-del" data-id="${esc(t.id)}" aria-label="Удалить задачу">${ICONS.trash}</button>
+        </div>
+      </div>`;
+  }
+  function renderNoteRow(n) {
+    const color = cleanColor(n.color);
+    return `
+      <div class="row item-row ${color ? 'colored c-' + color : ''}">
+        <div class="row-main"><div class="note-text">${esc(n.text)}</div></div>
+        <div class="row-end">
+          <button type="button" class="btn-icon color-btn" data-action="note-color" data-id="${esc(n.id)}" aria-label="Цвет заметки" title="Цвет строки">${color ? `<span class="color-dot c-${color}"></span>` : ICONS.palette}</button>
+          <button type="button" class="btn-icon" data-action="note-edit" data-id="${esc(n.id)}" aria-label="Изменить заметку">${ICONS.edit}</button>
+          <button type="button" class="btn-icon danger" data-action="note-del" data-id="${esc(n.id)}" aria-label="Удалить заметку">${ICONS.trash}</button>
+        </div>
+      </div>`;
+  }
+  function taskModal(existing) {
+    const t = existing || { title: '', date: ui.taskDay || todayStr(), done: false, color: '' };
+    openModal({
+      title: existing ? 'Изменить задачу' : 'Новая задача',
+      submitLabel: existing ? 'Сохранить' : 'Добавить задачу',
+      body: `
+        <div class="form-grid">
+          <div class="field span-2"><label for="tk-title">Задача</label><input class="input" id="tk-title" name="title" placeholder="Например, позвонить в сервис" value="${esc(t.title)}" autocomplete="off"><span class="error-text" data-error="title"></span></div>
+          <div class="field"><label for="tk-date">Дата</label><input class="input" id="tk-date" name="date" type="date" value="${esc(t.date)}"></div>
+          <div class="field"><span class="field-label">Цвет строки</span>${paletteHtml(cleanColor(t.color))}</div>
+          ${existing ? `<div class="field span-2"><label class="check"><input type="checkbox" name="done" ${t.done ? 'checked' : ''}> Выполнена</label></div>` : ''}
+        </div>`,
+      onMount: bindPalette,
+      onSubmit(fd, close, form) {
+        clearErrors(form);
+        const title = String(fd.get('title') || '').trim();
+        if (!title) { setInvalid(form, 'title', 'Напишите, что нужно сделать'); return; }
+        const date = isDateStr(val(fd, 'date')) ? val(fd, 'date') : todayStr();
+        const rec = {
+          id: existing ? existing.id : uid(),
+          title: title.slice(0, 300),
+          date,
+          done: existing ? !!fd.get('done') : false,
+          color: cleanColor(val(fd, 'color')),
+          created: existing ? (Number(existing.created) || Date.now()) : Date.now(),
+        };
+        if (existing) state.tasks = state.tasks.map((x) => (x.id === existing.id ? rec : x));
+        else state.tasks.push(rec);
+        ui.taskDay = date; ui.taskMonth = date.slice(0, 7);
+        save(); close(); render(); toast(existing ? 'Задача обновлена' : 'Задача добавлена');
+      },
+    });
+  }
+  function noteModal(existing) {
+    const n = existing || { text: '', date: ui.noteDay || todayStr(), color: '' };
+    openModal({
+      title: existing ? 'Изменить заметку' : 'Новая заметка',
+      submitLabel: existing ? 'Сохранить' : 'Добавить заметку',
+      body: `
+        <div class="form-grid">
+          <div class="field span-2"><label for="nt-text">Заметка</label><textarea class="input" id="nt-text" name="text" rows="6" placeholder="Текст заметки">${esc(n.text)}</textarea><span class="error-text" data-error="text"></span></div>
+          <div class="field"><label for="nt-date">Дата</label><input class="input" id="nt-date" name="date" type="date" value="${esc(n.date)}"></div>
+          <div class="field"><span class="field-label">Цвет строки</span>${paletteHtml(cleanColor(n.color))}</div>
+        </div>`,
+      onMount: bindPalette,
+      onSubmit(fd, close, form) {
+        clearErrors(form);
+        const text = String(fd.get('text') || '').trim();
+        if (!text) { setInvalid(form, 'text', 'Введите текст заметки'); return; }
+        const date = isDateStr(val(fd, 'date')) ? val(fd, 'date') : todayStr();
+        const rec = {
+          id: existing ? existing.id : uid(),
+          text: text.slice(0, 4000),
+          date,
+          color: cleanColor(val(fd, 'color')),
+          created: existing ? (Number(existing.created) || Date.now()) : Date.now(),
+        };
+        if (existing) state.notes = state.notes.map((x) => (x.id === existing.id ? rec : x));
+        else state.notes.push(rec);
+        ui.noteDay = date; ui.noteMonth = date.slice(0, 7);
+        save(); close(); render(); toast(existing ? 'Заметка обновлена' : 'Заметка добавлена');
+      },
+    });
   }
 
   /* ===================== Экран: Сделки ===================== */
@@ -1707,7 +2001,7 @@
         openModal({
           title: 'Загрузить резервную копию?',
           submitLabel: 'Заменить данные',
-          body: `<p class="muted">Файл содержит: сделок — ${ui.pendingImport.trades.length}, продуктов — ${(ui.pendingImport.products || []).length}, книг — ${ui.pendingImport.books.length}. Текущие данные на этом устройстве будут заменены, а после синхронизации — и на подключённых ПК.</p>`,
+          body: `<p class="muted">Файл содержит: задач — ${ui.pendingImport.tasks.length}, заметок — ${ui.pendingImport.notes.length}, сделок — ${ui.pendingImport.trades.length}, продуктов — ${(ui.pendingImport.products || []).length}, книг — ${ui.pendingImport.books.length}. Текущие данные на этом устройстве будут заменены, а после синхронизации — и на подключённых ПК.</p>`,
           onSubmit(fd, close) {
             state = normalizeState(ui.pendingImport); ui.pendingImport = null;
             syncMeta.prefs = { ...state.ui };
@@ -1841,6 +2135,70 @@
       case 'add-water': addWater(ui.day, Number(el.dataset.ml)); break;
       case 'health-shift': { const n = Number(el.dataset.n); const next = addDays(ui.day, n); ui.day = next > todayStr() ? todayStr() : next; render(); break; }
       case 'health-today': ui.day = todayStr(); render(); break;
+      case 'cal-move': { const tab = el.dataset.tab; if (tab === 'tasks' || tab === 'notes') { shiftPlannerMonth(tab, Number(el.dataset.n)); render(); } break; }
+      case 'cal-pick': {
+        const tab = el.dataset.tab, date = el.dataset.date;
+        if ((tab === 'tasks' || tab === 'notes') && isDateStr(date)) { const pk = plannerUiKey(tab); ui[pk + 'Day'] = date; ui[pk + 'Month'] = date.slice(0, 7); render(); }
+        break;
+      }
+      case 'cal-today': { const tab = el.dataset.tab; if (tab === 'tasks' || tab === 'notes') { const pk = plannerUiKey(tab); ui[pk + 'Day'] = todayStr(); ui[pk + 'Month'] = todayStr().slice(0, 7); render(); } break; }
+      case 'date-color': {
+        const tab = el.dataset.tab, date = el.dataset.date, color = cleanColor(el.dataset.color);
+        if ((tab !== 'tasks' && tab !== 'notes') || !isDateStr(date)) break;
+        if (!state.dayColors[tab]) state.dayColors[tab] = {};
+        if (color) state.dayColors[tab][date] = color; else delete state.dayColors[tab][date];
+        save(); render();
+        toast(color ? `Цвет даты: ${colorName(color).toLowerCase()}` : 'Цвет даты убран');
+        break;
+      }
+      case 'task-add': taskModal(null); break;
+      case 'task-edit': { const t = state.tasks.find((x) => x.id === id); if (t) taskModal(t); break; }
+      case 'task-toggle': {
+        const t = state.tasks.find((x) => x.id === id);
+        if (!t) break;
+        state.tasks = state.tasks.map((x) => (x.id === id ? { ...x, done: !x.done } : x));
+        save(); render();
+        break;
+      }
+      case 'task-color': {
+        const t = state.tasks.find((x) => x.id === id);
+        if (!t) break;
+        colorPickerModal('Цвет задачи', cleanColor(t.color), (c) => {
+          state.tasks = state.tasks.map((x) => (x.id === id ? { ...x, color: c } : x));
+          save(); render(); toast(c ? `Цвет задачи: ${colorName(c).toLowerCase()}` : 'Цвет убран');
+        });
+        break;
+      }
+      case 'task-del': {
+        const t = state.tasks.find((x) => x.id === id);
+        if (!t) break;
+        confirmDialog('Удалить задачу?', `«${t.title}» будет удалена без возможности восстановления.`, 'Удалить', () => {
+          state.tasks = state.tasks.filter((x) => x.id !== id);
+          save(); render(); toast('Задача удалена');
+        });
+        break;
+      }
+      case 'note-add': noteModal(null); break;
+      case 'note-edit': { const n = state.notes.find((x) => x.id === id); if (n) noteModal(n); break; }
+      case 'note-color': {
+        const n = state.notes.find((x) => x.id === id);
+        if (!n) break;
+        colorPickerModal('Цвет заметки', cleanColor(n.color), (c) => {
+          state.notes = state.notes.map((x) => (x.id === id ? { ...x, color: c } : x));
+          save(); render(); toast(c ? `Цвет заметки: ${colorName(c).toLowerCase()}` : 'Цвет убран');
+        });
+        break;
+      }
+      case 'note-del': {
+        const n = state.notes.find((x) => x.id === id);
+        if (!n) break;
+        const preview = n.text.length > 60 ? n.text.slice(0, 60) + '…' : n.text;
+        confirmDialog('Удалить заметку?', `«${preview}» будет удалена без возможности восстановления.`, 'Удалить', () => {
+          state.notes = state.notes.filter((x) => x.id !== id);
+          save(); render(); toast('Заметка удалена');
+        });
+        break;
+      }
       case 'trade-add': tradeModal(null); break;
       case 'trade-edit': { const t = state.trades.find((x) => x.id === id); if (t) tradeModal(t); break; }
       case 'trade-del': { const t = state.trades.find((x) => x.id === id); if (!t) break; confirmDialog('Удалить сделку?', `${t.asset} от ${shortDate(t.date)} будет удалена без возможности восстановления.`, 'Удалить', () => { state.trades = state.trades.filter((x) => x.id !== id); save(); render(); toast('Сделка удалена'); }); break; }
@@ -1870,7 +2228,7 @@
       }
       case 'export': exportData(); break;
       case 'import': { const fi = document.getElementById('importFile'); if (fi) fi.click(); break; }
-      case 'reset': confirmDialog('Очистить все данные?', 'Будут удалены сделки, продукты, рацион, вода, вес, книги и настройки на этом устройстве и, после синхронизации, на подключённых ПК. Это действие нельзя отменить — сначала можно скачать резервную копию.', 'Очистить', () => { const keepUi = { ...state.ui }; state = defaultState(); state.ui = keepUi; syncMeta.prefs = { ...keepUi }; saveSyncMeta(); save(); ui.day = todayStr(); render(); toast('Все данные очищены'); scheduleAutoSync(1200); }); break;
+      case 'reset': confirmDialog('Очистить все данные?', 'Будут удалены задачи, заметки, цвета дат, сделки, продукты, рацион, вода, вес, книги и настройки на этом устройстве и, после синхронизации, на подключённых ПК. Это действие нельзя отменить — сначала можно скачать резервную копию.', 'Очистить', () => { const keepUi = { ...state.ui }; state = defaultState(); state.ui = keepUi; syncMeta.prefs = { ...keepUi }; saveSyncMeta(); save(); ui.day = todayStr(); ui.taskDay = todayStr(); ui.taskMonth = todayStr().slice(0, 7); ui.noteDay = todayStr(); ui.noteMonth = todayStr().slice(0, 7); render(); toast('Все данные очищены'); scheduleAutoSync(1200); }); break;
       case 'sync-now': syncAll({ manual: true }); break;
       case 'sync-auto-toggle': {
         syncMeta.auto = !syncMeta.auto;

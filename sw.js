@@ -1,5 +1,5 @@
 /* Service Worker: офлайн-кэш и показ уведомлений от напоминаний. */
-const CACHE = 'dnevnik-shell-v2';
+const CACHE = 'dnevnik-shell-v3';
 const ASSETS = [
   './',
   './index.html',
